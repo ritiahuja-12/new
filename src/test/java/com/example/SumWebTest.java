@@ -22,13 +22,14 @@ public class SumWebTest {
     public void setUp() {
         // Set the path to ChromeDriver executable
         System.setProperty("webdriver.chrome.driver", "C:\\drivers\\chromedriver.exe");
-        
+
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless");   // Run in headless mode
+        options.addArguments("--headless");                 // Run in headless mode
         options.addArguments("--allow-file-access-from-files");  // Allow local file access
-        options.addArguments("--disable-gpu");    // Optional, for CI stability
+        options.addArguments("--disable-gpu");               // Optional, for CI stability
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--window-size=1920,1080");     // Optional: set window size
 
         driver = new ChromeDriver(options);
     }
