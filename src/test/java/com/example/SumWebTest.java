@@ -1,18 +1,18 @@
 package com.example;
 
+import java.time.Duration;
+
 import org.junit.After;
+import static org.junit.Assert.assertEquals;
 import org.junit.Before;
 import org.junit.Test;
-import static org.junit.Assert.assertEquals;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import java.time.Duration;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class SumWebTest {
 
@@ -20,15 +20,23 @@ public class SumWebTest {
 
     @Before
     public void setUp() {
+        // Set the path to ChromeDriver executable
+        System.setProperty("webdriver.chrome.driver", "C:\\drivers\\chromedriver.exe");
+        
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless=new"); // Headless mode for Jenkins
-        options.addArguments("--allow-file-access-from-files"); // Access local HTML
+        options.addArguments("--headless");   // Run in headless mode
+        options.addArguments("--allow-file-access-from-files");  // Allow local file access
+        options.addArguments("--disable-gpu");    // Optional, for CI stability
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
         driver = new ChromeDriver(options);
     }
 
     @Test
-    public void testSum() throws InterruptedException {
-        String url = "file:///C:/ProgramData/Jenkins/.jenkins/workspace/SeleniumWebSumTest/src/test/resources/sum.html";
+    public void testSum() {
+        // Use file:// URL to load your local HTML file
+        String url = "file:///C:/Users/ritia/OneDrive/Desktop/SeleniumWebSumTest/src/test/resources/sum.html";
         driver.get(url);
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
@@ -43,7 +51,8 @@ public class SumWebTest {
         num2.sendKeys("20");
         calcBtn.click();
 
-        Thread.sleep(1000); // wait for JS to update
+        // Wait until the result text becomes the expected value
+        wait.until(ExpectedConditions.textToBe(By.id("result"), "Sum = 30"));
 
         String output = result.getText().trim();
         System.out.println("Output: " + output);
@@ -52,6 +61,8 @@ public class SumWebTest {
 
     @After
     public void tearDown() {
-        if (driver != null) driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
